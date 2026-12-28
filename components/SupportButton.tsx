@@ -16,7 +16,7 @@ function crc16ccitt(value: string) {
   return crc.toString(16).toUpperCase().padStart(4, "0");
 }
 function makePromptPayPayload(phone: string) {
-  const digits = phone.replace(/\\D/g, "");
+  const digits = phone.replace(/\D/g, "");
   const normalized = digits.startsWith("0") ? "0066" + digits.slice(1) : digits;
   const merchantInfo = tlv("00", "A000000677010111") + tlv("01", normalized);
   const payload = tlv("00", "01") + tlv("01", "11") + tlv("29", merchantInfo) + tlv("53", "764") + tlv("58", "TH") + "6304";
@@ -35,10 +35,10 @@ export function SupportButton() {
         <div className="mx-auto grid h-14 w-14 place-items-center rounded-2xl bg-emerald-400/15 text-emerald-300"><HeartHandshake size={30}/></div>
         <h2 id="support-title" className="mt-4 text-xl font-black text-white">สนับสนุนผู้พัฒนาระบบ</h2>
         <p className="mt-2 text-sm leading-6 text-slate-400">ร่วมสนับสนุนค่าใช้จ่ายและการพัฒนา PLAYMUSIC ให้ดียิ่งขึ้น</p>
-        <div className="mx-auto mt-5 inline-block rounded-2xl bg-white p-4"><QRCodeSVG value={makePromptPayPayload("0857243350")} size={220} level="M" includeMargin/></div>
-        <div className="mt-4 text-xs font-semibold tracking-wide text-emerald-300">PROMPTPAY</div>
-        <div className="mt-2 text-base font-black text-white">ว่าที่ร.ต.ธีรพงศ์ พรหมวัง</div>
-        <div className="mt-1 text-lg font-black tracking-wider text-white">085-724-3350</div>
+        <div className="mx-auto mt-5 inline-block rounded-2xl bg-white p-4"><QRCodeSVG value={makePromptPayPayload("0968261542")} size={220} level="M" includeMargin/></div>
+        <div className="mt-4 text-xs font-semibold tracking-wide text-emerald-300">NONNY</div>
+        
+        <div className="mt-1 text-lg font-black tracking-wider text-white">096-826-1542</div>
         <p className="mt-2 text-[11px] text-slate-500">สแกน QR ด้วยแอปธนาคาร และตรวจสอบชื่อผู้รับก่อนยืนยันการโอน</p>
       </section>
     </div>}
